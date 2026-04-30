@@ -232,3 +232,217 @@
   </script>
 </body>
 </html>
+en: {
+  dir: "ltr",
+  language: "Language",
+  login: "Log in",
+  register: "Create account",
+  finishRegister: "Finish registering",
+  usernameTitle: "Choose username",
+  email: "Email",
+  password: "Password",
+  username: "Username",
+  noAccount: "You don't have an account yet?",
+  haveAccount: "Already have an account?",
+  create: "Create account.",
+  loginInstead: "Log in.",
+  successLogin: "Logged in successfully!",
+  successRegister: "Account created successfully! Please log in.",
+  usernameError: "Username must start with @ and have at least 3 letters.",
+  error: "Please check your email and password.",
+
+  home: "Home",
+  coins: "Coins",
+  friends: "Friends",
+  noFriends: "No friends yet.",
+  profile: "Profile",
+  editProfile: "Edit profile picture or name",
+  skills: "Skills",
+  logout: "Log out",
+  backHome: "Back Home",
+  noSkills: "No skills yet.",
+  addSkill: "+ Add Skill",
+  editProfileTitle: "Edit Profile",
+  name: "Name",
+  profilePicture: "Profile Picture",
+  save: "Save",
+  cancel: "Cancel",
+  addSkillTitle: "Add Skill",
+  skillName: "Skill Name",
+  description: "Description optional",
+  skillVideo: "Video of you doing the skill",
+  confirm: "Confirm",
+  checkingSkill: "Checking skill...",
+  approved: "Approved",
+  earnedCoins: "You earned",
+  level: "Level",
+  coinsEarned: "Coins earned"
+},
+
+ar: {
+  dir: "rtl",
+  language: "اللغة",
+  login: "تسجيل الدخول",
+  register: "إنشاء حساب",
+  finishRegister: "إنهاء التسجيل",
+  usernameTitle: "اختر اسم المستخدم",
+  email: "البريد الإلكتروني",
+  password: "كلمة المرور",
+  username: "اسم المستخدم",
+  noAccount: "ليس لديك حساب بعد؟",
+  haveAccount: "لديك حساب بالفعل؟",
+  create: "إنشاء حساب.",
+  loginInstead: "تسجيل الدخول.",
+  successLogin: "تم تسجيل الدخول بنجاح!",
+  successRegister: "تم إنشاء الحساب بنجاح! الرجاء تسجيل الدخول.",
+  usernameError: "يجب أن يبدأ اسم المستخدم بـ @ ويحتوي على 3 أحرف على الأقل.",
+  error: "تحقق من البريد الإلكتروني وكلمة المرور.",
+
+  home: "الصفحة الرئيسية",
+  coins: "العملات",
+  friends: "الأصدقاء",
+  noFriends: "لا يوجد أصدقاء بعد.",
+  profile: "الملف الشخصي",
+  editProfile: "تعديل صورة الملف الشخصي أو الاسم",
+  skills: "المهارات",
+  logout: "تسجيل الخروج",
+  backHome: "العودة للرئيسية",
+  noSkills: "لا توجد مهارات بعد.",
+  addSkill: "+ إضافة مهارة",
+  editProfileTitle: "تعديل الملف الشخصي",
+  name: "الاسم",
+  profilePicture: "صورة الملف الشخصي",
+  save: "حفظ",
+  cancel: "إلغاء",
+  addSkillTitle: "إضافة مهارة",
+  skillName: "اسم المهارة",
+  description: "الوصف اختياري",
+  skillVideo: "فيديو لك وأنت تؤدي المهارة",
+  confirm: "تأكيد",
+  checkingSkill: "جاري فحص المهارة...",
+  approved: "تم القبول",
+  earnedCoins: "لقد ربحت",
+  level: "المستوى",
+  coinsEarned: "العملات المكتسبة"
+},
+
+kuSorani: {
+  dir: "rtl",
+  language: "زمان",
+  login: "چوونە ژوورەوە",
+  register: "دروستکردنی ئەکاونت",
+  finishRegister: "تەواوکردنی تۆمارکردن",
+  usernameTitle: "ناوی بەکارهێنەر هەڵبژێرە",
+  email: "ئیمەیڵ",
+  password: "وشەی نهێنی",
+  username: "ناوی بەکارهێنەر",
+  noAccount: "هێشتا ئەکاونتت نییە؟",
+  haveAccount: "پێشتر ئەکاونتت هەیە؟",
+  create: "ئەکاونت دروست بکە.",
+  loginInstead: "بچۆ ژوورەوە.",
+  successLogin: "بە سەرکەوتوویی چوویتە ژوورەوە!",
+  successRegister: "ئەکاونت دروست کرا! تکایە بچۆ ژوورەوە.",
+  usernameError: "ناوی بەکارهێنەر دەبێت بە @ دەست پێ بکات و لانیکەم 3 پیت هەبێت.",
+  error: "ئیمەیڵ و وشەی نهێنی بپشکنە.",
+
+  home: "ماڵەوە",
+  coins: "دراو",
+  friends: "هاوڕێکان",
+  noFriends: "هێشتا هیچ هاوڕێیەکت نییە.",
+  profile: "پرۆفایل",
+  editProfile: "گۆڕینی وێنەی پرۆفایل یان ناو",
+  skills: "تواناکان",
+  logout: "چوونە دەرەوە",
+  backHome: "گەڕانەوە بۆ ماڵەوە",
+  noSkills: "هێشتا هیچ توانایەکت نییە.",
+  addSkill: "+ زیادکردنی توانا",
+  editProfileTitle: "گۆڕینی پرۆفایل",
+  name: "ناو",
+  profilePicture: "وێنەی پرۆفایل",
+  save: "پاشەکەوت",
+  cancel: "پاشگەزبوونەوە",
+  addSkillTitle: "زیادکردنی توانا",
+  skillName: "ناوی توانا",
+  description: "وەسف ئارەزوومەندانەیە",
+  skillVideo: "ڤیدیۆی تۆ کاتێک ئەو توانایە ئەنجام دەدەیت",
+  confirm: "دڵنیاکردنەوە",
+  checkingSkill: "پشکنینی توانا...",
+  approved: "پەسەندکرا",
+  earnedCoins: "دراوت بەدەستهێنا",
+  level: "ئاست",
+  coinsEarned: "دراوی بەدەستهاتوو"
+},
+
+kuBadini: {
+  dir: "rtl",
+  language: "زمان",
+  login: "چوونە ژوور",
+  register: "چێکرنا هەژمارێ",
+  finishRegister: "تەواوکرنا تۆمارکرنێ",
+  usernameTitle: "ناڤێ بکارهێنەری هەلبژێرە",
+  email: "ئیمەیل",
+  password: "پەیڤا نهێنی",
+  username: "ناڤێ بکارهێنەری",
+  noAccount: "هێشتا هەژمارا تە نینە؟",
+  haveAccount: "هەژمارا تە هەیە؟",
+  create: "هەژمارێ چێکە.",
+  loginInstead: "بچۆ ژوور.",
+  successLogin: "ب سەرکەفتی چوویە ژوور!",
+  successRegister: "هەژمار چێبوو! هیڤیە بچۆ ژوور.",
+  usernameError: "ناڤێ بکارهێنەری پێدڤیە ب @ دەست پێ بکەت و کێمتر نەبیت ژ 3 پیتان.",
+  error: "ئیمەیل و پەیڤا نهێنی بپشکنە.",
+
+  home: "مال",
+  coins: "پارە",
+  friends: "هەڤال",
+  noFriends: "هێشتا هەڤال نینن.",
+  profile: "پرۆفایل",
+  editProfile: "گوهۆرینا وێنەیا پرۆفایلێ یان ناڤی",
+  skills: "شارەزایی",
+  logout: "دەرکەفتن",
+  backHome: "زڤڕین بۆ مال",
+  noSkills: "هێشتا شارەزایی نینن.",
+  addSkill: "+ زیادکرنا شارەزاییێ",
+  editProfileTitle: "گوهۆرینا پرۆفایلێ",
+  name: "ناڤ",
+  profilePicture: "وێنەیا پرۆفایلێ",
+  save: "پاراستن",
+  cancel: "هەلوەشاندن",
+  addSkillTitle: "زیادکرنا شارەزاییێ",
+  skillName: "ناڤێ شارەزاییێ",
+  description: "شرۆڤەکرن دلبژارە",
+  skillVideo: "ڤیدیۆیا تە دەمێ تو شارەزاییێ دکەی",
+  confirm: "پشتڕاستکرن",
+  checkingSkill: "پشکنینا شارەزاییێ...",
+  approved: "هاتە پەسەندکرن",
+  earnedCoins: "تە پارە وەرگرت",
+  level: "ئاست",
+  coinsEarned: "پارەیێن وەرگرتی"
+}
+document.getElementById("homeTitle").textContent = t().home;
+document.getElementById("coinsTitle").textContent = t().coins;
+document.getElementById("friendsTitle").textContent = t().friends;
+document.getElementById("editProfileBtn").textContent = t().editProfile;
+document.getElementById("goSkillsBtn").textContent = t().skills;
+document.getElementById("logoutBtn").textContent = t().logout;
+
+document.getElementById("skillsTitle").textContent = t().skills;
+document.getElementById("openSkillModalBtn").textContent = t().addSkill;
+document.getElementById("backHomeBtn").textContent = t().backHome;
+
+document.getElementById("editProfileTitle").textContent = t().editProfileTitle;
+document.getElementById("editNameText").textContent = t().name;
+document.getElementById("editPictureText").textContent = t().profilePicture;
+document.getElementById("saveProfileBtn").textContent = t().save;
+document.getElementById("closeEditProfileBtn").textContent = t().cancel;
+
+document.getElementById("addSkillTitle").textContent = t().addSkillTitle;
+document.getElementById("skillNameText").textContent = t().skillName;
+document.getElementById("descriptionText").textContent = t().description;
+document.getElementById("skillVideoText").textContent = t().skillVideo;
+document.getElementById("confirmSkillBtn").textContent = t().confirm;
+document.getElementById("closeSkillModalBtn").textContent = t().cancel;
+friendsList.textContent = t().noFriends;
+skillsList.innerHTML = `<p>${t().noSkills}</p>`;
+skillMessage.textContent = t().checkingSkill;
+skillMessage.textContent = `${t().approved}: ${result.level}. ${t().earnedCoins} ${result.coins}!`;
