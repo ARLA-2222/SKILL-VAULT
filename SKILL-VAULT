@@ -446,3 +446,444 @@ friendsList.textContent = t().noFriends;
 skillsList.innerHTML = `<p>${t().noSkills}</p>`;
 skillMessage.textContent = t().checkingSkill;
 skillMessage.textContent = `${t().approved}: ${result.level}. ${t().earnedCoins} ${result.coins}!`;
+async function protectiveAICheck(text) {
+  try {
+    const response = await fetch("/api/moderate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text })
+    });
+
+    const result = await response.json();
+    return result.allowed === true;
+  } catch {
+    const blockedWords = ["sex", "nude", "kill", "hate"];
+    return !blockedWords.some(word => text.toLowerCase().includes(word));
+  }
+}
+<!-- MAIN MENU -->
+<div id="mainMenu" class="hidden">
+  <button onclick="openPage('homePage')">Home</button>
+  <button onclick="openPage('friendsPage')">Friends</button>
+  <button onclick="openPage('chatPage')">Chat</button>
+  <button onclick="openPage('postagramPage')">Postagram</button>
+  <button onclick="openPage('notificationsPage')">Notifications</button>
+  <button onclick="openPage('premiumPage')">Premium</button>
+</div>
+
+<!-- FRIENDS PAGE -->
+<div id="friendsPage" class="hidden page">
+  <h1 id="friendsPageTitle">Friends</h1>
+
+  <input id="friendSearchInput" placeholder="@username" />
+  <button id="searchFriendBtn">Search</button>
+
+  <div id="searchedFriendBox" class="card hidden">
+    <img id="searchedFriendPhoto" class="avatar" />
+    <h2 id="searchedFriendName"></h2>
+    <p id="searchedFriendUsername"></p>
+    <p><span id="searchedFriendCoins"></span> coins</p>
+
+    <button id="friendChatBtn">Chat</button>
+    <button id="addFriendBtn">Add Friend</button>
+    <button id="blockFriendBtn">Block</button>
+  </div>
+
+  <h2 id="yourFriendsTitle">Your Friends</h2>
+  <div id="friendsListBox"></div>
+</div>
+
+<!-- NOTIFICATIONS PAGE -->
+<div id="notificationsPage" class="hidden page">
+  <h1 id="notificationsTitle">Notifications</h1>
+  <div id="notificationsList"></div>
+</div>
+
+<!-- CHAT PAGE -->
+<div id="chatPage" class="hidden page">
+  <h1 id="chatTitle">Chatting</h1>
+
+  <input id="chatSearchInput" placeholder="Search chats" />
+  <button id="newGroupBtn">New Group</button>
+
+  <div id="chatFriendsList"></div>
+
+  <div id="chatWindow" class="card hidden">
+    <h2 id="chatWithName"></h2>
+    <div id="messagesBox"></div>
+
+    <input id="messageInput" placeholder="Write a message" />
+    <input id="attachmentInput" type="file" />
+    <button id="emojiBtn">😀</button>
+    <button id="animatedEmojiBtn">Animated Emoji - 5 coins</button>
+    <button id="sendMessageBtn">Send</button>
+  </div>
+</div>
+
+<!-- POSTAGRAM PAGE -->
+<div id="postagramPage" class="hidden page">
+  <h1 id="postagramTitle">Postagram</h1>
+
+  <button id="addPostBtn">Add Post</button>
+  <div id="postsList"></div>
+</div>
+
+<!-- ADD POST MINI PAGE -->
+<div id="postModal" class="modal hidden">
+  <div class="modalBox">
+    <h2 id="addPostTitle">Add Post</h2>
+
+    <label>
+      Description
+      <textarea id="postDescriptionInput"></textarea>
+    </label>
+
+    <label>
+      Photo
+      <input id="postPhotoInput" type="file" accept="image/*" />
+    </label>
+
+    <button id="makePostBtn">Make Post</button>
+    <button id="closePostModalBtn">Cancel</button>
+
+    <p id="postMessage"></p>
+  </div>
+</div>
+
+<!-- PREMIUM PAGE -->
+<div id="premiumPage" class="hidden page">
+  <h1>Skill Vault Premium</h1>
+
+  <div class="card">
+    <h2>Premium powers</h2>
+    <p>Premium badge on your profile</p>
+    <p>Animated profile border</p>
+    <p>More post boosts</p>
+    <p>Special animated emojis</p>
+    <p>Bigger video uploads for skills</p>
+    <p>Priority AI skill checking</p>
+    <p>Custom profile themes</p>
+    <p>Premium-only group chat stickers</p>
+
+    <button id="buyPremiumBtn">Buy Premium - 1000 coins</button>
+  </div>
+</div>
+let selectedFriend = null;
+let selectedChatId = null;
+
+function openPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => page.classList.add("hidden"));
+  document.getElementById(pageId).classList.remove("hidden");
+
+  if (pageId === "friendsPage") loadMyFriends();
+  if (pageId === "notificationsPage") loadNotifications();
+  if (pageId === "chatPage") loadChatFriends();
+  if (pageId === "postagramPage") loadPosts();
+}
+
+async function findUserByUsername(username) {
+  const usersRef = collection(db, "users");
+  const q = query(usersRef, where("username", "==", username));
+  const snap = await getDocs(q);
+
+  if (snap.empty) return null;
+
+  const userDoc = snap.docs[0];
+  return { uid: userDoc.id, ...userDoc.data() };
+}
+
+searchFriendBtn.onclick = async () => {
+  const username = friendSearchInput.value.trim();
+  const foundUser = await findUserByUsername(username);
+
+  if (!foundUser) {
+    searchedFriendBox.classList.add("hidden");
+    alert("User not found");
+    return;
+  }
+
+  selectedFriend = foundUser;
+
+  searchedFriendPhoto.src = foundUser.photoURL || "https://via.placeholder.com/90";
+  searchedFriendName.textContent = foundUser.name;
+  searchedFriendUsername.textContent = foundUser.username;
+  searchedFriendCoins.textContent = foundUser.coins || 0;
+  searchedFriendBox.classList.remove("hidden");
+};
+
+addFriendBtn.onclick = async () => {
+  if (!selectedFriend) return;
+
+  await addDoc(collection(db, "users", selectedFriend.uid, "notifications"), {
+    type: "friendRequest",
+    fromUid: currentUser.uid,
+    fromUsername: userData.username,
+    text: `${userData.username} wants to be your friend`,
+    createdAt: Date.now()
+  });
+
+  alert("Friend request sent");
+};
+
+async function loadNotifications() {
+  const snap = await getDocs(collection(db, "users", currentUser.uid, "notifications"));
+  notificationsList.innerHTML = "";
+
+  if (snap.empty) {
+    notificationsList.innerHTML = "<p>No notifications yet.</p>";
+    return;
+  }
+
+  snap.forEach(notificationDoc => {
+    const n = notificationDoc.data();
+
+    const item = document.createElement("div");
+    item.className = "card";
+    item.innerHTML = `
+      <p>${n.text}</p>
+      <button>Agree</button>
+      <button>Disagree</button>
+    `;
+
+    const agreeBtn = item.querySelectorAll("button")[0];
+    const disagreeBtn = item.querySelectorAll("button")[1];
+
+    agreeBtn.onclick = async () => {
+      await setDoc(doc(db, "users", currentUser.uid, "friends", n.fromUid), {
+        uid: n.fromUid,
+        username: n.fromUsername
+      });
+
+      await setDoc(doc(db, "users", n.fromUid, "friends", currentUser.uid), {
+        uid: currentUser.uid,
+        username: userData.username
+      });
+
+      await deleteDoc(doc(db, "users", currentUser.uid, "notifications", notificationDoc.id));
+      loadNotifications();
+    };
+
+    disagreeBtn.onclick = async () => {
+      await deleteDoc(doc(db, "users", currentUser.uid, "notifications", notificationDoc.id));
+      loadNotifications();
+    };
+
+    notificationsList.appendChild(item);
+  });
+}
+
+async function loadMyFriends() {
+  const snap = await getDocs(collection(db, "users", currentUser.uid, "friends"));
+  friendsListBox.innerHTML = "";
+
+  if (snap.empty) {
+    friendsListBox.innerHTML = "<p>No friends yet.</p>";
+    return;
+  }
+
+  snap.forEach(friendDoc => {
+    const friend = friendDoc.data();
+
+    const item = document.createElement("div");
+    item.className = "card";
+    item.textContent = friend.username;
+
+    friendsListBox.appendChild(item);
+  });
+}
+async function loadChatFriends() {
+  const snap = await getDocs(collection(db, "users", currentUser.uid, "friends"));
+  chatFriendsList.innerHTML = "";
+
+  snap.forEach(friendDoc => {
+    const friend = friendDoc.data();
+
+    const btn = document.createElement("button");
+    btn.textContent = friend.username;
+
+    btn.onclick = async () => {
+      selectedChatId = [currentUser.uid, friend.uid].sort().join("_");
+      chatWithName.textContent = friend.username;
+      chatWindow.classList.remove("hidden");
+      loadMessages();
+    };
+
+    chatFriendsList.appendChild(btn);
+  });
+}
+
+async function loadMessages() {
+  const snap = await getDocs(collection(db, "chats", selectedChatId, "messages"));
+  messagesBox.innerHTML = "";
+
+  snap.forEach(messageDoc => {
+    const msg = messageDoc.data();
+    const item = document.createElement("p");
+    item.textContent = `${msg.fromUsername}: ${msg.text || ""}`;
+    messagesBox.appendChild(item);
+  });
+}
+
+sendMessageBtn.onclick = async () => {
+  const text = messageInput.value.trim();
+  if (!text) return;
+
+  const allowed = await protectiveAICheck(text);
+
+  if (!allowed) {
+    alert("This message is not allowed.");
+    return;
+  }
+
+  await addDoc(collection(db, "chats", selectedChatId, "messages"), {
+    fromUid: currentUser.uid,
+    fromUsername: userData.username,
+    text,
+    createdAt: Date.now()
+  });
+
+  messageInput.value = "";
+  loadMessages();
+};
+
+animatedEmojiBtn.onclick = async () => {
+  if ((userData.coins || 0) < 5) {
+    alert("Not enough coins");
+    return;
+  }
+
+  const newCoins = userData.coins - 5;
+
+  await updateDoc(doc(db, "users", currentUser.uid), {
+    coins: newCoins
+  });
+
+  userData.coins = newCoins;
+
+  await addDoc(collection(db, "chats", selectedChatId, "messages"), {
+    fromUid: currentUser.uid,
+    fromUsername: userData.username,
+    text: "✨ Animated Emoji ✨",
+    createdAt: Date.now()
+  });
+
+  loadMessages();
+};
+
+addPostBtn.onclick = () => {
+  postModal.classList.remove("hidden");
+};
+
+closePostModalBtn.onclick = () => {
+  postModal.classList.add("hidden");
+};
+
+makePostBtn.onclick = async () => {
+  const description = postDescriptionInput.value.trim();
+  const photo = postPhotoInput.files[0];
+
+  if (!photo) {
+    alert("Add a photo");
+    return;
+  }
+
+  const allowed = await protectiveAICheck(description);
+
+  if (!allowed) {
+    alert("This post is not allowed.");
+    return;
+  }
+
+  const photoRef = ref(storage, `posts/${currentUser.uid}/${Date.now()}-${photo.name}`);
+  await uploadBytes(photoRef, photo);
+  const photoURL = await getDownloadURL(photoRef);
+
+  await addDoc(collection(db, "posts"), {
+    uid: currentUser.uid,
+    username: userData.username,
+    description,
+    photoURL,
+    boosted: false,
+    createdAt: Date.now()
+  });
+
+  postDescriptionInput.value = "";
+  postPhotoInput.value = "";
+  postModal.classList.add("hidden");
+  loadPosts();
+};
+
+async function loadPosts() {
+  const snap = await getDocs(collection(db, "posts"));
+  postsList.innerHTML = "";
+
+  snap.forEach(postDoc => {
+    const post = postDoc.data();
+
+    const item = document.createElement("div");
+    item.className = "card";
+    item.innerHTML = `
+      <p>${post.username}</p>
+      <p>${post.description}</p>
+      <img src="${post.photoURL}" style="width:100%; border-radius:8px;" />
+      <button>Boost Post - 50 coins</button>
+    `;
+
+    item.querySelector("button").onclick = async () => {
+      if ((userData.coins || 0) < 50) {
+        alert("Not enough coins");
+        return;
+      }
+
+      userData.coins -= 50;
+
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        coins: userData.coins
+      });
+
+      await updateDoc(doc(db, "posts", postDoc.id), {
+        boosted: true
+      });
+
+      alert("Post boosted");
+    };
+
+    postsList.appendChild(item);
+  });
+}
+buyPremiumBtn.onclick = async () => {
+  if ((userData.coins || 0) < 1000) {
+    alert("Not enough coins");
+    return;
+  }
+
+  userData.coins -= 1000;
+  userData.premium = true;
+
+  await updateDoc(doc(db, "users", currentUser.uid), {
+    coins: userData.coins,
+    premium: true
+  });
+
+  alert("Welcome to Skill Vault Premium!");
+};
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  updateDoc,
+  deleteDoc,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
