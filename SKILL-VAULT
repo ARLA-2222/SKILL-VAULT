@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login App</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #eef3f0;
+      color: #17211d;
+    }
+
+    .box {
+      width: min(92%, 430px);
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px #0002;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccd6d1;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #116149;
+      color: white;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .link-button {
+      width: auto;
+      padding: 0;
+      margin: 0;
+      background: none;
+      color: #116149;
+      border: 0;
+      font-weight: bold;
+    }
+
+    .bottom {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: #a33131;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <label>
+      <span id="languageText">Language</span>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="ku">کوردی</option>
+      </select>
+    </label>
+
+    <h1 id="title">Log in</h1>
+
+    <form id="form">
+      <label>
+        <span id="emailText">Email</span>
+        <input id="email" type="email" required />
+      </label>
+
+      <label>
+        <span id="passwordText">Password</span>
+        <input id="password" type="password" minlength="6" required />
+      </label>
+
+      <button id="submitBtn" type="submit">Log in</button>
+      <p id="message" class="message"></p>
+    </form>
+
+    <p class="bottom">
+      <span id="switchText">You don't have an account yet?</span>
+      <button class="link-button" id="switchBtn" type="button">Create account.</button>
+    </p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    // Replace this with your Firebase config.
+    // This is what makes the same account open on other devices/browsers.
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    let isLogin = true;
+
+    const words = {
+      en: {
+        dir: "ltr",
+        language: "Language",
+        login: "Log in",
+        register: "Create account",
+        email: "Email",
+        password: "Password",
+        noAccount: "You don't have an account yet?",
+        haveAccount: "Already have an account?",
+        create: "Create account.",
+        loginInstead: "Log in.",
+        successLogin: "Logged in successfully!",
+        successRegister: "Account created successfully!",
+        error: "Please check your email and password."
+      },
+      ar: {
+        dir: "rtl",
+        language: "اللغة",
+        login: "تسجيل الدخول",
+        register: "إنشاء حساب",
+        email: "البريد الإلكتروني",
+        password: "كلمة المرور",
+        noAccount: "ليس لديك حساب بعد؟",
+        haveAccount: "لديك حساب بالفعل؟",
+        create: "إنشاء حساب.",
+        loginInstead: "تسجيل الدخول.",
+        successLogin: "تم تسجيل الدخول بنجاح!",
+        successRegister: "تم إنشاء الحساب بنجاح!",
+        error: "تحقق من البريد الإلكتروني وكلمة المرور."
+      },
+      ku: {
+        dir: "rtl",
+        language: "زمان",
+        login: "چوونە ژوورەوە",
+        register: "دروستکردنی ئەکاونت",
+        email: "ئیمەیڵ",
+        password: "وشەی نهێنی",
+        noAccount: "هێشتا ئەکاونتت نییە؟",
+        haveAccount: "پێشتر ئەکاونتت هەیە؟",
+        create: "ئەکاونت دروست بکە.",
+        loginInstead: "بچۆ ژوورەوە.",
+        successLogin: "بە سەرکەوتوویی چوویتە ژوورەوە!",
+        successRegister: "ئەکاونت بە سەرکەوتوویی دروست کرا!",
+        error: "ئیمەیڵ و وشەی نهێنی بپشکنە."
+      }
+    };
+
+    const language = document.getElementById("language");
+    const title = document.getElementById("title");
+    const form = document.getElementById("form");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const submitBtn = document.getElementById("submitBtn");
+    const switchBtn = document.getElementById("switchBtn");
+    const switchText = document.getElementById("switchText");
+    const message = document.getElementById("message");
+
+    function t() {
+      return words[language.value];
+    }
+
+    function updateText() {
+      document.documentElement.dir = t().dir;
+      document.getElementById("languageText").textContent = t().language;
+      document.getElementById("emailText").textContent = t().email;
+      document.getElementById("passwordText").textContent = t().password;
+
+      title.textContent = isLogin ? t().login : t().register;
+      submitBtn.textContent = isLogin ? t().login : t().register;
+      switchText.textContent = isLogin ? t().noAccount : t().haveAccount;
+      switchBtn.textContent = isLogin ? t().create : t().loginInstead;
+      message.textContent = "";
+    }
+
+    language.addEventListener("change", updateText);
+
+    switchBtn.addEventListener("click", () => {
+      isLogin = !isLogin;
+      updateText();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      try {
+        if (isLogin) {
+          await signInWithEmailAndPassword(auth, email.value, password.value);
+          message.style.color = "green";
+          message.textContent = t().successLogin;
+        } else {
+          await createUserWithEmailAndPassword(auth, email.value, password.value);
+          message.style.color = "green";
+          message.textContent = t().successRegister;
+        }
+      } catch {
+        message.style.color = "#a33131";
+        message.textContent = t().error;
+      }
+    });
+
+    updateText();
+  </script>
+</body>
+</html>
